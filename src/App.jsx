@@ -531,9 +531,13 @@ export default function App() {
 
   const resetTemplate = () => {
     setItems(defaultPanels);
+    setTagDefs(initialTagDefs);
+    setHistory({});
+    setActiveSource('ยังไม่ได้เชื่อมต่อข้อมูล (รอการซิงก์ CSV / Database)');
     setSelected('oee');
     localStorage.setItem('gateway-dashboard-designer', JSON.stringify(defaultPanels));
-    showNotice('รีเซ็ตกลับเป็นเทมเพลตเริ่มต้นแล้ว');
+    localStorage.setItem('gateway-plc-tags', JSON.stringify(initialTagDefs));
+    showNotice('รีเซ็ตค่าตัวแปรและเทมเพลตกลับเป็น 0 เรียบร้อยแล้ว ✓');
   };
 
   const exportJson = () => {
